@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>5. Sınıf DKAB – Tür 1–5 (Tek Dosya)</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; margin: 20px; line-height: 1.35; }
+    h1 { margin-bottom: 6px; }
+    .small { color: #666; font-size: 0.95rem; margin-bottom: 16px; }
+    .section { border: 2px solid #222; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+    .card { border: 1px solid #d7d7d7; border-radius: 10px; padding: 12px 12px; margin: 10px 0; }
+    .qtitle { font-weight: 700; margin-bottom: 8px; }
+    .opts label { display: block; padding: 6px 8px; border-radius: 8px; cursor: pointer; }
+    .opts label:hover { background: #f5f5f5; }
+    .meta { display: none; margin-top: 8px; font-size: 0.95rem; color: #444; }
+    .correct { background: #e7f7ee; }
+    .wrong { background: #fdeaea; }
+    button { padding: 10px 14px; border-radius: 10px; border: 1px solid #111; background: #111; color: #fff; cursor: pointer; }
+    button.secondary { background: #fff; color: #111; }
+    .bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+    .result { font-weight: 700; margin: 0; }
+  </style>
+</head>
+<body>
+  <h1>5. Sınıf DKAB – Tür 1–5</h1>
+  <div class="small">Her tür kendi içinde değerlendirilir. “Değerlendir” sonrası doğru şık ve “alt bilgi” görünür. “Sıfırla” yalnızca ilgili türü temizler. Sonuç formatı: doğru/toplam (örn. 7/8).</div>
+
+  <div id="content"></div>
+
+  <script>
+    const DATA = {"t1": {"title": "1. Tür – Ana Vurgu / Merkez Mesaj", "questions": [{"topic": "Evrendeki Mükemmel Düzen", "alt": "Düzen → yaratıcıya işaret", "q": "Evrendeki düzenle ilgili anlatılmak istenen <u>asıl mesaj</u> aşağıdakilerden hangisidir?", "options": [["A", "Evrenin bilinçli bir yaratıcı tarafından düzenlendiği"], ["B", "Evrenin kendiliğinden oluştuğu"], ["C", "Düzenin tesadüflerle açıklanabileceği"], ["D", "Doğadaki varlıkların birbirinden bağımsız olduğu"]], "answer": "A"}, {"topic": "Allah’ın Varlığı ve Birliği", "alt": "Tevhid (Allah’ın birliği)", "q": "“Allah birdir.” inancıyla <u>vurgulanmak istenen temel düşünce</u> aşağıdakilerden hangisidir?", "options": [["A", "Allah’ın sadece insanları yaratması"], ["B", "Allah’tan başka ilah bulunmaması"], ["C", "Allah’ın görülerek bilinmesi"], ["D", "Allah’ın sadece belli toplumlara hitap etmesi"]], "answer": "B"}, {"topic": "Allah’ın Güzel İsimleri", "alt": "Esma → Allah’ı tanıma", "q": "Allah’ın güzel isimlerinin öğretilmesindeki <u>asıl amaç</u> aşağıdakilerden hangisidir?", "options": [["A", "İsimleri ezberletmek"], ["B", "Duaları uzatmak"], ["C", "Allah’ı daha iyi tanımayı sağlamak"], ["D", "Kavramları çoğaltmak"]], "answer": "C"}, {"topic": "İhlas Suresi", "alt": "Tevhid inancının özeti", "q": "İhlas Suresi’nin verdiği <u>temel mesaj</u> aşağıdakilerden hangisidir?", "options": [["A", "Allah’ın her şeyi affettiği"], ["B", "Allah’ın her şeyi yarattığı"], ["C", "Allah’ın her şeyi bildiği"], ["D", "Allah’ın tek ve benzersiz olduğu"]], "answer": "D"}, {"topic": "Namaz İbadeti", "alt": "Namaz → Allah’a yönelme", "q": "Namaz ibadetinin <u>temel amacı</u> aşağıdakilerden hangisidir?", "options": [["A", "Allah ile bağ kurmak"], ["B", "Günlük zamanı düzenlemek"], ["C", "Bedeni dinlendirmek"], ["D", "Toplumsal alışkanlık oluşturmak"]], "answer": "A"}, {"topic": "Namaz Çeşitleri", "alt": "Çeşit farkındalığı", "q": "Namaz çeşitlerinin öğretilmesiyle <u>asıl olarak amaçlanan</u> aşağıdakilerden hangisidir?", "options": [["A", "Namaz sayısını artırmak"], ["B", "Farklı namazların bulunduğunu fark ettirmek"], ["C", "Namazların vakitlerini ezberletmek"], ["D", "Namazı zorlaştırmak"]], "answer": "B"}, {"topic": "Namazın Kılınışı ve Şartları", "alt": "Namazın doğru/geçerli kılınması", "q": "Namazın şartlarının öğretilmesindeki <u>temel hedef</u> aşağıdakilerden hangisidir?", "options": [["A", "Namaz süresini uzatmak"], ["B", "Namazı sadece yetişkinlere özgü kılmak"], ["C", "Namazın doğru ve geçerli kılınmasını sağlamak"], ["D", "Namazı zor bir ibadet hâline getirmek"]], "answer": "C"}, {"topic": "Namazın İnsana Kazandırdıkları", "alt": "Namaz → olumlu davranış", "q": "Namazın insana kazandırdıkları anlatılırken <u>asıl vurgulanan düşünce</u> aşağıdakilerden hangisidir?", "options": [["A", "Sadece fiziksel hareketler kazandırması"], ["B", "İnsanları birbirinden ayırması"], ["C", "Günlük işleri azaltması"], ["D", "Davranışları olumlu yönde etkilemesi"]], "answer": "D"}]}, "t2": {"title": "2. Tür – Ne Değildir?", "questions": [{"topic": "Evrendeki Mükemmel Düzen", "alt": "Düzen tesadüfle açıklanmaz.", "q": "Evrendeki düzenle ilgili aşağıdakilerden hangisi <u>doğru değildir</u>?", "options": [["A", "Düzen tamamen rastlantılarla oluşmuştur"], ["B", "Varlıklar arasında uyum vardır"], ["C", "Her şey belli bir ölçüye göre var edilmiştir"], ["D", "Düzen, yaratıcıya işaret edebilir"]], "answer": "A"}, {"topic": "Allah’ın Varlığı ve Birliği", "alt": "Tevhid: Allah’tan başka ilah yoktur.", "q": "Allah’ın varlığı ve birliği inancıyla ilgili aşağıdakilerden hangisi <u>söylenemez</u>?", "options": [["A", "Allah tektir"], ["B", "Allah’tan başka ilahlar olabilir"], ["C", "Allah’ın eşi ve benzeri yoktur"], ["D", "Allah her şeyi yaratandır"]], "answer": "B"}, {"topic": "Allah’ın Güzel İsimleri", "alt": "Esma sadece ezber değildir.", "q": "Allah’ın güzel isimleriyle ilgili aşağıdakilerden hangisi <u>yanlıştır</u>?", "options": [["A", "Allah’ı tanımaya yardımcı olur"], ["B", "Anlamları üzerinde düşünmek faydalıdır"], ["C", "Sadece ezberlemek her zaman yeterlidir"], ["D", "Allah’ın yüceliğini ifade eder"]], "answer": "C"}, {"topic": "İhlas Suresi", "alt": "İhlas tevhidi anlatır; namazın kılınışını öğretmez.", "q": "İhlas Suresi ile ilgili aşağıdakilerden hangisi <u>doğru değildir</u>?", "options": [["A", "Allah’ın birliğini vurgular"], ["B", "Tevhid inancını pekiştirir"], ["C", "Allah’ın eşi benzeri olmadığını bildirir"], ["D", "Namazın nasıl kılınacağını ayrıntılı öğretir"]], "answer": "D"}, {"topic": "Namaz İbadeti", "alt": "Namaz manevi yönü olan bir ibadettir.", "q": "Namaz ibadetiyle ilgili aşağıdakilerden hangisi <u>söylenemez</u>?", "options": [["A", "Namaz sadece bedensel hareketlerden ibarettir"], ["B", "Namaz, kulun Allah’a yönelmesini sağlar"], ["C", "Namaz, Allah ile bağı güçlendirir"], ["D", "Namaz, davranışlara olumlu etki edebilir"]], "answer": "A"}, {"topic": "Namaz Çeşitleri", "alt": "Namazlar türlere ayrılır; hepsi aynı değildir.", "q": "Namaz çeşitleriyle ilgili aşağıdakilerden hangisi <u>yanlıştır</u>?", "options": [["A", "Farz namazlar vardır"], ["B", "Bütün namazlar aynı şart ve vakitte kılınır"], ["C", "Nafile namazlar vardır"], ["D", "Cuma namazı bir namaz türüdür"]], "answer": "B"}, {"topic": "Namazın Kılınışı ve Şartları", "alt": "Kıbleye yönelmek gerekir.", "q": "Namazın şartlarıyla ilgili aşağıdakilerden hangisi <u>doğru değildir</u>?", "options": [["A", "Temizlik önemlidir"], ["B", "Vakit önemlidir"], ["C", "İstediğimiz yöne dönerek namaz kılabiliriz"], ["D", "Kıbleye yönelmek gerekir"]], "answer": "C"}, {"topic": "Namazın İnsana Kazandırdıkları", "alt": "Namaz olumlu alışkanlıklar kazandırır.", "q": "Namazın insana kazandırdıklarıyla ilgili aşağıdakilerden hangisi <u>söylenemez</u>?", "options": [["A", "Sorumluluk bilinci"], ["B", "Zamanı planlama"], ["C", "Olumlu davranışlara yönelme"], ["D", "İnsanlardan uzaklaşma ve kopma"]], "answer": "D"}]}, "t3": {"title": "3. Tür – Neden–Sonuç", "questions": [{"topic": "Evrendeki Mükemmel Düzen", "alt": "Ölçü → düzen", "q": "Evrende düzen olmasının <u>nedeni</u> aşağıdakilerden hangisidir?", "options": [["A", "Her şeyin belli bir ölçü ile var edilmesi"], ["B", "Varlıkların amaçsız hareket etmesi"], ["C", "İnsanların doğayı izlemesi"], ["D", "Mevsimlerin değişmesi"]], "answer": "A"}, {"topic": "Allah’ın Varlığı ve Birliği", "alt": "Tevhid → yalnız Allah’a kulluk", "q": "Allah’ın bir olduğuna inanmanın <u>sonucu</u> aşağıdakilerden hangisidir?", "options": [["A", "Birden fazla ilaha inanmak"], ["B", "Allah’tan başkasına kulluk etmemek"], ["C", "Sadece görülen varlıklara yönelmek"], ["D", "İbadetleri tamamen terk etmek"]], "answer": "B"}, {"topic": "Allah’ın Güzel İsimleri", "alt": "Esma → tanıma", "q": "Allah’ın güzel isimlerini öğrenmenin <u>nedeni</u> aşağıdakilerden hangisidir?", "options": [["A", "Sadece ezber yapmak"], ["B", "Ders notunu yükseltmek"], ["C", "Allah’ı daha iyi tanımak"], ["D", "Kelime sayısını artırmak"]], "answer": "C"}, {"topic": "İhlas Suresi", "alt": "Tevhid pekişir", "q": "İhlas Suresi’nde Allah’ın birliğinin vurgulanmasının <u>sonucu</u> aşağıdakilerden hangisidir?", "options": [["A", "Namazın farz oluşu öğrenilir"], ["B", "Oruçla ilgili bilgi artar"], ["C", "Hac ibadeti kolaylaşır"], ["D", "Tevhid inancı güçlenir"]], "answer": "D"}, {"topic": "Namaz İbadeti", "alt": "Huzur bilinci", "q": "Namaz kılan bir kişinin davranışlarına dikkat etmesinin <u>nedeni</u> aşağıdakilerden hangisidir?", "options": [["A", "Allah’ın huzurunda olduğunu bilmesi"], ["B", "Sadece çevresinden çekinmesi"], ["C", "Boş vakti çok olması"], ["D", "Ödül almak istemesi"]], "answer": "A"}, {"topic": "Namaz Çeşitleri", "alt": "Uygunluk", "q": "Farklı namaz çeşitlerinin bulunmasının <u>nedeni</u> aşağıdakilerden hangisidir?", "options": [["A", "Namazı zorlaştırmak"], ["B", "Farklı zaman ve durumlara uygunluk sağlamak"], ["C", "İnsanları yarıştırmak"], ["D", "Namazı tamamen değiştirmek"]], "answer": "B"}, {"topic": "Namazın Kılınışı ve Şartları", "alt": "Temizlik", "q": "Namazdan önce abdest alınmasının <u>nedeni</u> aşağıdakilerden hangisidir?", "options": [["A", "Kıyafeti değiştirmek"], ["B", "Daha hızlı kılmak"], ["C", "Temizlik bilinciyle namaza hazırlanmak"], ["D", "Namazı geciktirmek"]], "answer": "C"}, {"topic": "Namazın İnsana Kazandırdıkları", "alt": "Zaman bilinci", "q": "Namazın insana disiplin kazandırmasının <u>sonucu</u> aşağıdakilerden hangisidir?", "options": [["A", "Günlük işlerin tamamen bitmesi"], ["B", "İnsanlardan uzak durma"], ["C", "Sadece bedenin yorulması"], ["D", "Zamanı daha düzenli kullanma alışkanlığı"]], "answer": "D"}]}, "t4": {"title": "4. Tür – Durum / Günlük Hayat", "questions": [{"topic": "Evrendeki Mükemmel Düzen", "alt": "Gözlem → yaratıcıya işaret", "q": "Bir öğrenci doğadaki uyumu inceleyip “Bu düzenin bir yaratıcısı olmalı.” diyorsa bu durum aşağıdakilerden hangisine <u>örnektir</u>?", "options": [["A", "Düzenin yaratıcıya işaret etmesine"], ["B", "Doğanın amaçsız olduğuna"], ["C", "Bilimin gereksiz olduğuna"], ["D", "İnsanların her şeyi kontrol ettiğine"]], "answer": "A"}, {"topic": "Allah’ın Varlığı ve Birliği", "alt": "Tevhid davranışa yansır", "q": "Zor bir durumda “Yalnız Allah’tan yardım isterim.” diyen bir kişi aşağıdakilerden hangisini <u>gösterir</u>?", "options": [["A", "Başka varlıklara da tapmayı"], ["B", "Tevhid inancını"], ["C", "İbadetleri gereksiz görmeyi"], ["D", "Sadece korku duygusunu"]], "answer": "B"}, {"topic": "Allah’ın Güzel İsimleri", "alt": "Anlamı günlük hayata taşıma", "q": "Bir öğrenci “Allah her şeyi bilir.” düşüncesiyle yalan söylemekten kaçınıyorsa bu davranış aşağıdakilerden hangisine <u>örnektir</u>?", "options": [["A", "Sadece ders çalışmaya"], ["B", "İsimleri karıştırmamaya"], ["C", "Allah’ın güzel isimlerini anlamıyla yaşamaya"], ["D", "Arkadaşlarından uzak durmaya"]], "answer": "C"}, {"topic": "İhlas Suresi", "alt": "Tevhid bilinci", "q": "Dua ederken sadece Allah’a yönelen bir kişi bu davranışıyla İhlas Suresi’nin hangi mesajını <u>yansıtır</u>?", "options": [["A", "Sabırlı olmayı"], ["B", "Namaz vakitlerini"], ["C", "Yardımlaşmayı"], ["D", "Allah’ın tek ve benzersiz olduğunu"]], "answer": "D"}, {"topic": "Namaz İbadeti", "alt": "Namazın davranışlara etkisi", "q": "Namaz kıldıktan sonra kötü söz söylememeye çalışan bir öğrenci, namazın hangi yönünü <u>uygulamış</u> olur?", "options": [["A", "Namazın insanı olumlu etkilemesini"], ["B", "Namazın sadece bir gelenek olmasını"], ["C", "Namazın zaman kaybı olmasını"], ["D", "Namazın sadece beden hareketi olmasını"]], "answer": "A"}, {"topic": "Namaz Çeşitleri", "alt": "Çeşitleri ayırt etme", "q": "Bir öğrenci “Cuma namazı cemaatle kılınır; vakit namazları farklıdır.” diyorsa bu durum aşağıdakilerden hangisine <u>örnektir</u>?", "options": [["A", "Namazları karıştırmaya"], ["B", "Namaz çeşitlerini ayırt edebilmeye"], ["C", "Namazdan vazgeçmeye"], ["D", "Namazın gereksiz olduğuna"]], "answer": "B"}, {"topic": "Namazın Kılınışı ve Şartları", "alt": "Şartlara dikkat", "q": "Namazdan önce abdest alıp kıbleye yönelen bir kişinin bu davranışı aşağıdakilerden hangisini <u>gösterir</u>?", "options": [["A", "Namazı uzatmak istediğini"], ["B", "Sadece alışkanlıkla yaptığını"], ["C", "Namazın şartlarına dikkat ettiğini"], ["D", "Namazı ertelediğini"]], "answer": "C"}, {"topic": "Namazın İnsana Kazandırdıkları", "alt": "Disiplin ve sorumluluk", "q": "Namaz kılan bir öğrencinin zamanını planlamaya başlaması namazın hangi kazanımını <u>gösterir</u>?", "options": [["A", "Yalnız kalma isteğini"], ["B", "Fiziksel güç artışını"], ["C", "İnsanlardan uzaklaşmayı"], ["D", "Disiplin ve sorumluluk bilincini"]], "answer": "D"}]}, "t5": {"title": "5. Tür – Çıkarım", "questions": [{"topic": "Evrendeki Mükemmel Düzen", "alt": "Düzen → bilinçli yaratılış çıkarımı", "q": "Evrende her şeyin bir düzen içinde olması dikkate alındığında aşağıdakilerden hangisi <u>çıkarılabilir</u>?", "options": [["A", "Evren bilinçli bir şekilde yaratılmıştır"], ["B", "Doğa her zaman değişkendir"], ["C", "İnsan evreni kontrol edebilir"], ["D", "Düzen zamanla kendiliğinden oluşur"]], "answer": "A"}, {"topic": "Allah’ın Varlığı ve Birliği", "alt": "Tevhid sonucu", "q": "“Allah birdir ve eşi benzeri yoktur.” ifadesine göre aşağıdakilerden hangisi <u>sonuç olarak söylenebilir</u>?", "options": [["A", "Allah sadece belli insanlara yakındır"], ["B", "Allah’tan başka ilah yoktur"], ["C", "İnsanlar istediği varlığa inanabilir"], ["D", "Allah sonradan var olmuştur"]], "answer": "B"}, {"topic": "Allah’ın Güzel İsimleri", "alt": "Esma → Allah’ı tanıma", "q": "Allah’ın güzel isimlerinin anlamlarını öğrenen bir öğrencinin davranışlarına dikkat etmesi aşağıdakilerden hangisini <u>gösterir</u>?", "options": [["A", "Bilgiyi ezberlediğini"], ["B", "Sadece ders başarısını önemsediğini"], ["C", "Allah’ı tanımaya çalıştığını"], ["D", "Kurallardan kaçtığını"]], "answer": "C"}, {"topic": "İhlas Suresi", "alt": "İhlas → tevhid bilinci", "q": "İhlas Suresi’ni okuyan bir kişinin yalnızca Allah’a yönelmesi aşağıdakilerden hangisinin <u>çıkarımıdır</u>?", "options": [["A", "Dua etmenin zor olduğu"], ["B", "Namazın farz olduğu"], ["C", "Allah’ın her şeyi bildiği"], ["D", "Tevhid inancının benimsendiği"]], "answer": "D"}, {"topic": "Namaz İbadeti", "alt": "Namaz → davranışlara etki", "q": "Namaz kılan bir kişinin davranışlarına daha dikkatli olması aşağıdakilerden hangisini <u>gösterir</u>?", "options": [["A", "Namazın insanı olumlu yönde etkilediğini"], ["B", "Namazın sadece alışkanlık olduğunu"], ["C", "Namazın zor bir ibadet olduğunu"], ["D", "Namazın zaman kaybı olduğunu"]], "answer": "A"}, {"topic": "Namaz Çeşitleri", "alt": "Çeşitler → farklı durumlara uygunluk", "q": "Farz ve nafile namazların bulunması aşağıdakilerden hangisine <u>işaret eder</u>?", "options": [["A", "Namazların hepsinin aynı olduğuna"], ["B", "İbadetlerin farklı durumlara göre düzenlendiğine"], ["C", "Namaz kılmanın zorlaştırıldığına"], ["D", "Namazların zamanla kaldırılacağına"]], "answer": "B"}, {"topic": "Namazın Kılınışı ve Şartları", "alt": "Namaz → hazırlık bilinci", "q": "Namazdan önce abdest alınması gerektiği bilgisine göre aşağıdakilerden hangisi <u>çıkarılabilir</u>?", "options": [["A", "Temizlik sadece namazda önemlidir"], ["B", "Abdest almak zorunlu değildir"], ["C", "Namaz için hazırlık yapılması gerekir"], ["D", "Namaz sadece camide kılınır"]], "answer": "C"}, {"topic": "Namazın İnsana Kazandırdıkları", "alt": "Namaz → disiplin", "q": "Namaz kılan bir kişinin zamanını planlı kullanmaya başlaması aşağıdakilerden hangisinin <u>sonucu</u> olabilir?", "options": [["A", "Yalnız kalma isteğinin artması"], ["B", "Günlük işlerden uzaklaşması"], ["C", "Sadece bedensel hareket yapması"], ["D", "Disiplin ve sorumluluk bilinci kazanması"]], "answer": "D"}]}};
+
+    function renderAll() {
+      const root = document.getElementById("content");
+      root.innerHTML = "";
+      Object.keys(DATA).forEach((id) => {
+        const sec = DATA[id];
+
+        const wrap = document.createElement("div");
+        wrap.className = "section";
+        wrap.id = `sec_${id}`;
+
+        const h2 = document.createElement("h2");
+        h2.textContent = sec.title;
+        wrap.appendChild(h2);
+
+        const quiz = document.createElement("div");
+        quiz.id = `quiz_${id}`;
+        wrap.appendChild(quiz);
+
+        sec.questions.forEach((q, idx) => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.id = `${id}_c_${idx}`;
+
+          const qt = document.createElement("div");
+          qt.className = "qtitle";
+          qt.innerHTML = `${idx+1}. (${q.topic}) ${q.q}`;
+          card.appendChild(qt);
+
+          const opts = document.createElement("div");
+          opts.className = "opts";
+          q.options.forEach(([k, text]) => {
+            const label = document.createElement("label");
+            label.innerHTML = `<input type="radio" name="${id}_q_${idx}" value="${k}"> <b>${k})</b> ${text}`;
+            opts.appendChild(label);
+          });
+          card.appendChild(opts);
+
+          const meta = document.createElement("div");
+          meta.className = "meta";
+          meta.id = `${id}_m_${idx}`;
+          meta.innerHTML = `<div><b>Doğru:</b> ${q.answer}</div><div><b>Alt bilgi:</b> ${q.alt}</div>`;
+          card.appendChild(meta);
+
+          quiz.appendChild(card);
+        });
+
+        const bar = document.createElement("div");
+        bar.className = "bar";
+        bar.innerHTML = `
+          <button onclick="grade('${id}')">Değerlendir</button>
+          <button class="secondary" onclick="resetSection('${id}')">Sıfırla</button>
+          <p class="result" id="res_${id}"></p>
+        `;
+        wrap.appendChild(bar);
+
+        root.appendChild(wrap);
+      });
+    }
+
+    function grade(id) {
+      const qs = DATA[id].questions;
+      let correct = 0;
+      qs.forEach((q, idx) => {
+        const card = document.getElementById(`${id}_c_${idx}`);
+        const meta = document.getElementById(`${id}_m_${idx}`);
+        meta.style.display = "block";
+
+        // clear previous markings
+        card.classList.remove("correct","wrong");
+        card.querySelectorAll("label").forEach(l => l.classList.remove("correct","wrong"));
+
+        const chosen = document.querySelector(`input[name="${id}_q_${idx}"]:checked`);
+        const corrInput = document.querySelector(`input[name="${id}_q_${idx}"][value="${q.answer}"]`);
+
+        if (chosen && chosen.value === q.answer) {
+          correct++;
+          chosen.parentElement.classList.add("correct");
+          card.classList.add("correct");
+        } else {
+          card.classList.add("wrong");
+          if (chosen) chosen.parentElement.classList.add("wrong");
+          if (corrInput) corrInput.parentElement.classList.add("correct");
+        }
+      });
+      document.getElementById(`res_${id}`).textContent = `Sonuç: ${correct}/${qs.length}`;
+    }
+
+    function resetSection(id) {
+      const qs = DATA[id].questions;
+      qs.forEach((q, idx) => {
+        document.querySelectorAll(`input[name="${id}_q_${idx}"]`).forEach(r => r.checked = false);
+        const card = document.getElementById(`${id}_c_${idx}`);
+        const meta = document.getElementById(`${id}_m_${idx}`);
+        meta.style.display = "none";
+        card.classList.remove("correct","wrong");
+        card.querySelectorAll("label").forEach(l => l.classList.remove("correct","wrong"));
+      });
+      document.getElementById(`res_${id}`).textContent = "";
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
